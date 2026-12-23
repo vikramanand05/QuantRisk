@@ -1,0 +1,48 @@
+name: quant
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Set up Windows build environment
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          python -m venv .venv
+          "$pwd\.venv\Scripts" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -e . --no-deps
+      - if: runner.os == 'Linux'
+        run: sh scripts/build_cpp.sh
+      - if: runner.os == 'Windows'
+        run: ./scripts/build_cpp.ps1
+      - run: python -c "import _quant"
+      - run: python -m ruff check src apps benchmarks tests scripts
+      - run: python -m mypy src/quantrisk apps/api
+      - run: python -m pytest -q -rs --junitxml=build/results.xml
+      - run: python -m scripts.verify_claims
+      - run: python -m scripts.quickstart
+      - run: python benchmarks/run.py --quick --reps 1
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: verification-${{ matrix.os }}
+          path: |
+            build/results.xml
+            artifacts/quick.json

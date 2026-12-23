@@ -1,0 +1,33 @@
+Success: no issues found in 33 source files
+reports/reference/benchmarks.json | 1 billion | NumPy 43.8750 s | OpenMP (8) 16.2538 s | 2.6994x
+results/benchmark.json | 1 billion | NumPy 30.9902 s | OpenMP (8) 12.9218 s | 2.3983x
+EAD 86,308,678.05 | EL 1,072,008.65 | 4% ASRF 2,101,650.95
+Revised expanding sample | 72 quarters | persistence 15.444444 bp | ARIMA 11.033147 bp | reduction 28.5624%
+177 raw vintage files verified
+Internal ctest changing into directory: /app/build
+Test project /app/build
+    Start 1: Tails.Fractional
+1/6 Test #1: Tails.Fractional .................   Passed    0.06 sec
+    Start 2: Tails.Atoms
+2/6 Test #2: Tails.Atoms ......................   Passed    0.01 sec
+    Start 3: Cash.Example
+3/6 Test #3: Cash.Example .....................   Passed    0.01 sec
+    Start 4: Defaults.SameStreams
+4/6 Test #4: Defaults.SameStreams .............   Passed    0.06 sec
+    Start 5: Defaults.RejectRho
+5/6 Test #5: Defaults.RejectRho ...............   Passed    0.01 sec
+    Start 6: Defaults.Frequency
+6/6 Test #6: Defaults.Frequency ...............   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   0.31 sec
+........................................................................ [ 52%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+136 passed, 1 warning in 441.69s (0:07:21)

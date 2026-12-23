@@ -1,0 +1,9 @@
+# Native comparison protocol
+
+Run python benchmarks/run.py from the root with src on PYTHONPATH after the Release build. Linux containers provide this path. The quick flag runs just the smallest workload and writes quick.json. Standard runs write artifacts/benchmarks.json. Do not compare across machines as if they were paired samples.
+
+Generate a fixed-seed book before timing. Warm each implementation with 256 scenarios. Record three perf_counter intervals over validation, threshold calculation, normal generation, defaults and aggregation. Use the median and calculate scenarios per second. Imports, book generation, quantiles and disk writes are outside the timer. A monitoring thread samples process RSS approximately every 5 ms. Sampled peaks can miss brief allocations and include Python and memory retained from prior workloads. They are not incremental working-set estimates.
+
+NumPy uses two spawned PCG64 streams for systematic and idiosyncratic draws. Vectorized comparisons and einsum avoid an entire scenarios-by-names matrix. Batches of 128 cap temporary memory. Native uses a mixed seed per scenario, mt19937_64 and the platform normal_distribution. OpenMP assigns disjoint output regions. There is no shared random state. The GIL is released during simulation. Memory beyond the input scales with scenarios and per-thread RNG state. Different standard libraries need not reproduce identical normal streams.
+
+For supplied shocks, expect numerical equality up to summation order. For independently generated paths compare the sample mean gap divided by the square root of the sum of squared standard errors. Native thread settings replay identical paths, so they are one statistical draw. Speedup divides median NumPy time by median native time at the same size. Report slowdowns as well. Hardware, compiler flags, sample sizes, actual timings and uncertainty are archived with the comparison.

@@ -1,0 +1,11 @@
+# Taiwan score validation protocol
+
+The next-month binary outcome follows six months of billing history. Use a stratified split with seed 83. Sequential stratified cuts produce 15,000 fit, 3,000 tuning, 3,000 calibration, 3,000 selection and 6,000 final rows. No synthetic records enter these sets. The holdout is read after the challenger and its calibrator have been selected.
+
+Train L2 logistic regression with standardized features, and XGBoost with depths 3 and 5, unit or empirical negative-to-positive class weight. Stop tree growth on tuning AUC. Refit the winning tree count on the fit split. Five shuffled stratified folds on fit rows assess the fixed configuration and refit preprocessing inside folds. No CV fold selects the champion. Fit Platt on clipped log odds or isotonic on raw probabilities. Clip final outputs to [0.000001,0.999999]. Minimize separate selection-set Brier for each calibrator and across model families.
+
+Report ROC area, Gini = 2 AUC − 1, maximum TPR minus FPR, trapezoidal PR area and average precision separately. The confusion matrix uses true classes in rows and predicted classes in columns at 0.5. Precision, recall and F1 are illustrative because economic threshold costs are unspecified. Calibration coordinates are quantile-bin means. AUC and Brier intervals use the 2.5th and 97.5th percentiles of 300 class-stratified bootstrap samples, seed 277. They condition on observed prevalence and fitted parameters.
+
+PSI sums (new share − reference share) times the log share ratio, using unique training deciles and half-count smoothing. Feature sensitivity increases one feature by 0.25 training SD with clipping to training extrema. Correlated features can make these perturbations infeasible. XGBoost native contribution output implements Tree SHAP on the raw margin. Calibrated predictions are nonlinear functions of that margin.
+
+The audit counts exact feature matches across fit and test and repeats scoring after excluding the matches with both models frozen. Repeated profiles can be common when recent activity is absent. Distinct IDs alone cannot establish economic independence. Monitor calibration and stability on genuinely later cohorts before applying any credit policy.

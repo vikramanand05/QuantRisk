@@ -5,3 +5,7 @@
 
 reports/reference/** -text
 reports/baselines/** -text
+
+*.pdf binary
+*.png binary
+*.jpg binary

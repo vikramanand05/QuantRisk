@@ -1,0 +1,12 @@
+{
+  "machine": "x86_64",
+  "logical": 18,
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "compiler": "GNU 14.2.0  -O3 -DNDEBUG -fopenmp",
+  "seed": 17,
+  "portfolio_seed": 42,
+  "batch": 128,
+  "reps": 3
+}

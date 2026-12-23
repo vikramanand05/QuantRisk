@@ -1,0 +1,65 @@
+{
+  "split": [
+    15000,
+    3000,
+    3000,
+    3000,
+    6000
+  ],
+  "seed": 83,
+  "grid": [
+    [
+      0.7793196341108446,
+      {
+        "max_depth": 3,
+        "learning_rate": 0.06,
+        "n_estimators": 68,
+        "random_state": 39,
+        "n_jobs": 2,
+        "scale_pos_weight": 1,
+        "subsample": 0.9,
+        "eval_metric": "auc"
+      }
+    ],
+    [
+      0.7808847247796127,
+      {
+        "max_depth": 3,
+        "learning_rate": 0.06,
+        "n_estimators": 72,
+        "random_state": 39,
+        "n_jobs": 2,
+        "scale_pos_weight": 3.520795660036166,
+        "subsample": 0.9,
+        "eval_metric": "auc"
+      }
+    ],
+    [
+      0.7820932329351872,
+      {
+        "max_depth": 5,
+        "learning_rate": 0.06,
+        "n_estimators": 40,
+        "random_state": 39,
+        "n_jobs": 2,
+        "scale_pos_weight": 1,
+        "subsample": 0.9,
+        "eval_metric": "auc"
+      }
+    ],
+    [
+      0.7833314294086022,
+      {
+        "max_depth": 5,
+        "learning_rate": 0.06,
+        "n_estimators": 44,
+        "random_state": 39,
+        "n_jobs": 2,
+        "scale_pos_weight": 3.520795660036166,
+        "subsample": 0.9,
+        "eval_metric": "auc"
+      }
+    ]
+  ],
+  "champion": "XGBoost"
+}

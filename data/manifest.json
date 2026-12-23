@@ -1,0 +1,199 @@
+{
+  "uci": {
+    "source": "https://archive.ics.uci.edu/static/public/350/default+of+credit+card+clients.zip",
+    "downloaded": "2026-12-23T03:49:54.212408+00:00",
+    "file": "data/raw/uci-56c885f84457f668.zip",
+    "sha256": "56c885f84457f6680f8438f02bfcdac9579323d8a94465ee5f26e32baa727602",
+    "geography": "Taiwan",
+    "period": [
+      "2005-04",
+      "2005-09"
+    ],
+    "limitations": "Next-month label. No LGD or repeated borrower outcomes.",
+    "rows": 30000,
+    "missing": {
+      "LIMIT_BAL": 0,
+      "SEX": 0,
+      "EDUCATION": 0,
+      "MARRIAGE": 0,
+      "AGE": 0,
+      "PAY_0": 0,
+      "PAY_2": 0,
+      "PAY_3": 0,
+      "PAY_4": 0,
+      "PAY_5": 0,
+      "PAY_6": 0,
+      "BILL_AMT1": 0,
+      "BILL_AMT2": 0,
+      "BILL_AMT3": 0,
+      "BILL_AMT4": 0,
+      "BILL_AMT5": 0,
+      "BILL_AMT6": 0,
+      "PAY_AMT1": 0,
+      "PAY_AMT2": 0,
+      "PAY_AMT3": 0,
+      "PAY_AMT4": 0,
+      "PAY_AMT5": 0,
+      "PAY_AMT6": 0,
+      "default": 0
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 35
+  },
+  "DRCCLACBS": {
+    "file": "data/raw/DRCCLACBS-59567c9a84cfa170.csv",
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DRCCLACBS&cosd=1985-01-01",
+    "downloaded": "2026-12-23T03:50:29.788639+00:00",
+    "sha256": "59567c9a84cfa170bd5c65f58a7cc288ffddfc6d66dfa99df43dcde1abc1d6a6",
+    "geography": "US",
+    "period": [
+      "1991-01-01 00:00:00",
+      "2026-07-01 00:00:00"
+    ],
+    "limitations": "Revised percent levels. Partial quarters excluded.",
+    "rows": 143,
+    "missing": {
+      "DRCCLACBS": 0
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 24
+  },
+  "UNRATE": {
+    "file": "data/raw/UNRATE-6aadd8613f2654eb.csv",
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE&cosd=1985-01-01",
+    "downloaded": "2026-12-23T03:50:29.792533+00:00",
+    "sha256": "6aadd8613f2654eb142347b19452fe1da725ab0620a58e0354ded9f62e2e547b",
+    "geography": "US",
+    "period": [
+      "1985-01-01 00:00:00",
+      "2026-11-01 00:00:00"
+    ],
+    "limitations": "Revised percent levels. Partial quarters excluded. 2025Q4 uses Nov-Dec only due to CPS collection gap.",
+    "rows": 503,
+    "missing": {
+      "UNRATE": 1
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 434
+  },
+  "TB3MS": {
+    "file": "data/raw/TB3MS-e725062a4ba8d83a.csv",
+    "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=TB3MS&cosd=1985-01-01",
+    "downloaded": "2026-12-23T03:50:30.657295+00:00",
+    "sha256": "e725062a4ba8d83a55eb63f0e7f92042190ce7a0d3af387ed4897c3a9958c7cc",
+    "geography": "US",
+    "period": [
+      "1985-01-01 00:00:00",
+      "2026-11-01 00:00:00"
+    ],
+    "limitations": "Revised percent levels. Partial quarters excluded.",
+    "rows": 503,
+    "missing": {
+      "TB3MS": 0
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 197
+  },
+  "history": {
+    "source": "https://www.federalreserve.gov/supervisionreg/files/2026_Final_Historic_Domestic.csv",
+    "downloaded": "2026-12-23T03:49:39.884281+00:00",
+    "file": "data/raw/history-6d08aadcf82d65dc.csv",
+    "sha256": "6d08aadcf82d65dcf36b856792040b82ceceef79a46ff0239afd41e0c4e7f653",
+    "geography": "US",
+    "period": [
+      "1976Q1",
+      "2025Q4"
+    ],
+    "limitations": "2026 final domestic release. Hypothetical paths except historic file.",
+    "rows": 200,
+    "missing": {
+      "Scenario Name": 0,
+      "Real GDP growth": 0,
+      "Nominal GDP growth": 0,
+      "Real disposable income growth": 0,
+      "Nominal disposable income growth": 0,
+      "u": 0,
+      "CPI inflation rate": 0,
+      "r": 0,
+      "5-year Treasury yield": 0,
+      "10-year Treasury yield": 0,
+      "BBB corporate yield": 51,
+      "Mortgage rate": 0,
+      "Prime rate": 0,
+      "Dow Jones Total Stock Market Index (Level)": 44,
+      "House Price Index (Level)": 0,
+      "Commercial Real Estate Price Index (Level)": 0,
+      "Market Volatility Index (Level)": 56
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 0
+  },
+  "baseline": {
+    "source": "https://www.federalreserve.gov/supervisionreg/files/2026_Final_Supervisory_Baseline_Domestic.csv",
+    "downloaded": "2026-12-23T03:49:41.508615+00:00",
+    "file": "data/raw/baseline-76e236695be2c837.csv",
+    "sha256": "76e236695be2c8372890078acf8c01273ba5198a19afb5037045a963737c1bcc",
+    "geography": "US",
+    "period": [
+      "2026Q1",
+      "2029Q1"
+    ],
+    "limitations": "2026 final domestic release. Hypothetical paths except historic file.",
+    "rows": 13,
+    "missing": {
+      "Scenario Name": 0,
+      "Real GDP growth": 0,
+      "Nominal GDP growth": 0,
+      "Real disposable income growth": 0,
+      "Nominal disposable income growth": 0,
+      "u": 0,
+      "CPI inflation rate": 0,
+      "r": 0,
+      "5-year Treasury yield": 0,
+      "10-year Treasury yield": 0,
+      "BBB corporate yield": 0,
+      "Mortgage rate": 0,
+      "Prime rate": 0,
+      "Dow Jones Total Stock Market Index (Level)": 0,
+      "House Price Index (Level)": 0,
+      "Commercial Real Estate Price Index (Level)": 0,
+      "Market Volatility Index (Level)": 0
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 0
+  },
+  "severe": {
+    "source": "https://www.federalreserve.gov/supervisionreg/files/2026_Final_Supervisory_Severely_Adverse_Domestic.csv",
+    "downloaded": "2026-12-23T03:49:43.996828+00:00",
+    "file": "data/raw/severe-45c2859ae7246c07.csv",
+    "sha256": "45c2859ae7246c071b69df8623854751f0629b04393957e14fe28bc33c04ebbb",
+    "geography": "US",
+    "period": [
+      "2026Q1",
+      "2029Q1"
+    ],
+    "limitations": "2026 final domestic release. Hypothetical paths except historic file.",
+    "rows": 13,
+    "missing": {
+      "Scenario Name": 0,
+      "Real GDP growth": 0,
+      "Nominal GDP growth": 0,
+      "Real disposable income growth": 0,
+      "Nominal disposable income growth": 0,
+      "u": 0,
+      "CPI inflation rate": 0,
+      "r": 0,
+      "5-year Treasury yield": 0,
+      "10-year Treasury yield": 0,
+      "BBB corporate yield": 0,
+      "Mortgage rate": 0,
+      "Prime rate": 0,
+      "Dow Jones Total Stock Market Index (Level)": 0,
+      "House Price Index (Level)": 0,
+      "Commercial Real Estate Price Index (Level)": 0,
+      "Market Volatility Index (Level)": 0
+    },
+    "duplicate_keys": 0,
+    "duplicate_rows_excluding_index": 0
+  }
+}

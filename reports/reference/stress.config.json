@@ -1,0 +1,17 @@
+{
+  "quarter": "2027Q3",
+  "target": 3216025.937561094,
+  "reverse_du": 3.641362774885266,
+  "params": {
+    "unemployment": 0.26,
+    "rate": 0.045,
+    "lgd_per_point": 0.025,
+    "ccf_per_point": 0.045,
+    "rho_per_point": 0.022,
+    "moderate_fraction": 0.5
+  },
+  "scenarios": 10000,
+  "seed": 17,
+  "engine": "numpy",
+  "threads": 4
+}

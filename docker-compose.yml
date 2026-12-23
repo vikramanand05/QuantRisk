@@ -1,0 +1,44 @@
+name: quantrisk
+x-app: &app
+  image: quantrisk:local
+  build: .
+  volumes:
+    - ./data:/app/data
+    - ./artifacts:/app/artifacts
+  environment:
+    DATABASE_URL: postgresql+psycopg://risk:${POSTGRES_PASSWORD:?set an alphanumeric password in .env}@db:5432/quant
+    JOB_WORKERS: ${JOB_WORKERS:-2}
+    MAX_THREADS: ${MAX_THREADS:-8}
+    MAX_DRAWS: ${MAX_DRAWS:-3000000000}
+    MAX_SCENARIOS: ${MAX_SCENARIOS:-200000}
+    MAX_BORROWERS: ${MAX_BORROWERS:-50000}
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: quant
+      POSTGRES_USER: risk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set an alphanumeric password in .env}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U risk -d quant"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  api:
+    <<: *app
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "alembic upgrade head && python -m uvicorn apps.api.main:app --host 0.0.0.0"
+    ports: ["127.0.0.1:8017:8000"]
+  dashboard:
+    <<: *app
+    ports: ["127.0.0.1:8502:8501"]
+  research:
+    <<: *app
+    profiles: ["research"]
+    command: sh scripts/research.sh
+volumes:
+  pgdata: {}
+
